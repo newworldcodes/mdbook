@@ -943,4 +943,23 @@ struct FileNodeTests {
         let nested = try #require(tree[0].children?.first)
         #expect(FileNode.ancestorFolders(of: nested.url, in: tree) == [tree[0].url])
     }
+
+    @Test("Opening a home folder skips packages and the protected media folders")
+    func homeFolder() throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent("home-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: home) }
+        // Markdown hidden where scanning would trigger macOS privacy prompts (or is just noise).
+        for path in ["Music/notes.md", "Pictures/notes.md", "Library/notes.md", "Movies/notes.md",
+                     "Documents/Photos Library.photoslibrary/notes.md", "Documents/book/README.md"] {
+            let url = home.appendingPathComponent(path)
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try "# x".write(to: url, atomically: true, encoding: .utf8)
+        }
+        let tree = FileNode.buildTree(at: home, home: home)
+        #expect(tree.map(\.name) == ["Documents"])
+        #expect(tree[0].children?.map(\.name) == ["book"])
+        // The same folder names elsewhere are ordinary folders.
+        let notHome = FileNode.buildTree(at: home, home: nil)
+        #expect(notHome.map(\.name).contains("Music"))
+    }
 }

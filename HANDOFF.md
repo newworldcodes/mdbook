@@ -33,7 +33,12 @@ with `screencapture -l<windowID>` (find the id with `CGWindowListCopyWindowInfo`
 The app target and scheme are "MD Book" (bundle id unchanged, Swift module `MD_Book`) and it
 deploys to macOS 15.6. It is on the Mac App Store (1.0 submitted 2026-11-16). `Info.plist`
 declares `ITSAppUsesNonExemptEncryption = NO` (no encryption beyond the system's HTTPS), so
-uploads skip the export-compliance question; revisit that if the app ever adds its own crypto. The project file is Xcode 27's JSON-style `mdbook.xcodeproj/project.xcproj`, not a
+uploads skip the export-compliance question; revisit that if the app ever adds its own crypto.
+Review rejected 1.0 under guideline 5.1.1(ii) for missing purpose strings: scanning a home
+folder walked into protected folders and raised generic privacy prompts. `FileNode.buildTree`
+now skips packages and Library/Music/Movies/Pictures/Applications/Public directly under the
+real home folder, and `Info.plist` explains Desktop, Documents, Downloads and media access.
+Any new protected resource needs its own clear `NS…UsageDescription` with an example. The project file is Xcode 27's JSON-style `mdbook.xcodeproj/project.xcproj`, not a
 `project.pbxproj`. Do not hand-edit it. See "Adding swift-markdown" below for why.
 
 ## What exists

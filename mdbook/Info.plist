@@ -2,6 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>MD Book shows and edits the Markdown files in folders you open. For example, if you open a book folder kept in Documents, MD Book reads its chapters there and saves your changes back to them.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>MD Book shows and edits the Markdown files in folders you open. For example, if you open a book folder on your Desktop, MD Book reads its chapters there and saves your changes back to them.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>MD Book shows and edits the Markdown files in folders you open. For example, if you open a downloaded book or documentation folder in Downloads, MD Book reads its chapters and saves your changes back to them.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>MD Book does not use your music or media library. It only looks for Markdown (.md) files in folders you open so it can list them in the sidebar, and it skips your Music folder.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDocumentTypes</key>
